@@ -197,10 +197,22 @@
     <script>
         // 🎛️ CONFIGURACIÓN DE TAMAÑO Y POSICIÓN CENTRAL
         const CONFIG = {
-            logoPosition: "0 2.0 0",       // Centrado en X y Z, a 2 de altura
-            logoRotation: "-100 0 0",       // Inclinación hacia la cámara para vista desde arriba
-            logoWidth: 6,                // Ancho del cartel
-            logoHeight: 3               // Alto del cartel
+// 🎛️ CONFIGURACIÓN DE TAMAÑO, POSICIÓN Y PERSPECTIVA (3TECHLAB)
+        const CONFIG = {
+            // POSICIÓN: "X Y Z" (en unidades relativas al tamaño del marcador físico)
+            // X = 0 (centrado horizontal), Y = 1.4 (elevado sobre el hielo sin acercarse demasiado al lente), Z = 0 (centrado)
+            logoPosition: "0 1.4 0",
+
+            // ROTACIÓN: "X Y Z" (en grados)
+            // -35 en X inclina el cartel hacia los ojos del cliente cuando mira el vaso desde arriba.
+            // (Con -100 quedaba acostado e invertido; con -35 se lee de frente en ángulo cenital).
+            logoRotation: "-35 0 0",
+
+            // TAMAÑO: Ancho y Alto en proporción 1:1 (cuadrada) para el logo actual (SKINKO)
+            // Bajamos de 6x3 a 1.4x1.4 para que encuadre dentro del vaso sin cortarse en los bordes de la pantalla.
+            logoWidth: 1.4,                // 👈 Ancho del logo (aumentar para agrandar, reducir para achicar)
+            logoHeight: 1.4                // 👈 Alto del logo (mantener igual a logoWidth para no deformar la imagen)
+        };
         };
 
         document.addEventListener("DOMContentLoaded", () => {
